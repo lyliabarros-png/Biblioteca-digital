@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Livro - Biblioteca</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #6a0dad, #ff4da6);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        form {
+            background: rgba(0,0,0,0.4);
+            padding: 30px;
+            border-radius: 15px;
+            width: 380px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            backdrop-filter: blur(8px);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        input[type="submit"] {
+            background: #ff4da6;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background: #e60073;
+            transform: scale(1.05);
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        ::placeholder {
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+    <form action="/atualizar_livro/{{ livro.id }}" method="post">
+
+        <h1>✏️ Editar Livro</h1>
+
+        <input type="text" name="titulo" value="{{ livro.titulo }}" placeholder="Título">
+
+        <input type="text" name="autor" value="{{ livro.autor }}" placeholder="Autor">
+
+        <select name="categoria">
+
+            <option value="Romance" {% if livro.categoria == "Romance" %}selected{% endif %}>Romance</option>
+            <option value="Ação" {% if livro.categoria == "Ação" %}selected{% endif %}>Ação</option>
+            <option value="Suspense" {% if livro.categoria == "Suspense" %}selected{% endif %}>Suspense</option>
+            <option value="Fantasia" {% if livro.categoria == "Fantasia" %}selected{% endif %}>Fantasia</option>
+            <option value="Ficção Científica" {% if livro.categoria == "Ficção Científica" %}selected{% endif %}>Ficção Científica</option>
+            <option value="Terror" {% if livro.categoria == "Terror" %}selected{% endif %}>Terror</option>
+            <option value="Drama" {% if livro.categoria == "Drama" %}selected{% endif %}>Drama</option>
+            <option value="Biografia" {% if livro.categoria == "Biografia" %}selected{% endif %}>Biografia</option>
+            <option value="História" {% if livro.categoria == "História" %}selected{% endif %}>História</option>
+            <option value="Infantil" {% if livro.categoria == "Infantil" %}selected{% endif %}>Infantil</option>
+
+        </select>
+
+        <input type="number" name="ano" value="{{ livro.ano }}" placeholder="Ano">
+
+        <input type="text" name="edicao" value="{{ livro.edicao }}" placeholder="Edição">
+
+        <textarea name="sinopse" rows="5" placeholder="Sinopse">{{ livro.sinopse }}</textarea>
+
+        <input type="submit" value="💾 Salvar Alterações">
+
+    </form>
+
+</body>
+</html>

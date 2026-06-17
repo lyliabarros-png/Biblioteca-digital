@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca - Admin</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #6a0dad, #ff4da6);
+            color: white;
+        }
+
+        h1 {
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        h2 {
+            margin-left: 20px;
+        }
+
+        form {
+            display: inline-block;
+            margin: 10px 20px;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            width: 250px;
+            outline: none;
+        }
+
+        input[type="submit"] {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #ff4da6;
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background: #e60073;
+            transform: scale(1.05);
+        }
+
+        .livro {
+            background: rgba(0,0,0,0.35);
+            margin: 15px 20px;
+            padding: 15px;
+            border-radius: 15px;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+
+        .botoes-admin {
+            margin: 10px 20px;
+        }
+
+        .btn-danger {
+            background: #ff3b3b;
+        }
+
+        .btn-danger:hover {
+            background: #cc0000;
+        }
+
+        .btn-secundario {
+            background: #333;
+        }
+
+        .btn-secundario:hover {
+            background: #000;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            margin: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>📚 Sua Biblioteca Digital (Admin)</h1>
+
+    <form action="/">
+        <input type="submit" value="Sair" class="btn-secundario">
+    </form>
+
+    <form action="/biblioteca" method="get">
+        <input
+            type="text"
+            name="pesquisa"
+            placeholder="Pesquisar por título ou autor"
+            value="{{ pesquisa }}">
+        <input type="submit" value="Pesquisar">
+    </form>
+
+    <br>
+
+    <div class="botoes-admin">
+        <form action="/add_livro">
+            <input type="submit" value="➕ Adicionar Livro">
+        </form>
+
+        <form action="/todos_emprestimos">
+            <input type="submit" value="📖 Ver Todos os Empréstimos">
+        </form>
+    </div>
+
+    <h2>✨ Livros cadastrados</h2>
+
+    {% if categorias %}
+
+        {% for categoria, lista_livros in categorias.items() %}
+
+            <h2>📂 {{ categoria }}</h2>
+
+            {% for livro in lista_livros %}
+
+                <div class="livro">
+
+                    <h3>{{ livro.titulo }}</h3>
+
+                    <p><strong>Autor:</strong> {{ livro.autor }}</p>
+                    <p><strong>Ano:</strong> {{ livro.ano }}</p>
+                    <p><strong>Edição:</strong> {{ livro.edicao }}</p>
+                    <p><strong>Sinopse:</strong> {{ livro.sinopse }}</p>
+
+                    <form action="/editar_livro/{{ livro.id }}">
+                        <input type="submit" value="✏️ Editar Livro">
+                    </form>
+
+                    <form action="/excluir_livro/{{ livro.id }}"
+                        onsubmit="return confirm('Tem certeza que deseja excluir este livro?')">
+                        <input type="submit" value="🗑️ Excluir Livro" class="btn-danger">
+                    </form>
+
+                </div>
+
+            {% endfor %}
+
+        {% endfor %}
+
+    {% else %}
+
+        <p style="text-align:center;">Nenhum livro encontrado.</p>
+
+    {% endif %}
+
+</body>
+</html>

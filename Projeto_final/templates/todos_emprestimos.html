@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todos os Empréstimos - Admin</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #6a0dad, #ff4da6);
+            color: white;
+        }
+
+        h1 {
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .top-bar {
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        form {
+            display: inline-block;
+            margin: 10px;
+        }
+
+        input[type="submit"] {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #ff4da6;
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background: #e60073;
+            transform: scale(1.05);
+        }
+
+        table {
+            width: 90%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background: rgba(0,0,0,0.35);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            backdrop-filter: blur(8px);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: rgba(255, 77, 166, 0.7);
+        }
+
+        tr:nth-child(even) {
+            background: rgba(255,255,255,0.05);
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .empty {
+            text-align: center;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>📖 Todos os Empréstimos</h1>
+
+    <div class="top-bar">
+        <form action="/biblioteca">
+            <input type="submit" value="← Voltar para a Biblioteca">
+        </form>
+    </div>
+
+    {% if emprestimos %}
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Usuário</th>
+                    <th>Livro</th>
+                    <th>Data do Empréstimo</th>
+                    <th>Data de Devolução</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for e in emprestimos %}
+                <tr>
+                    <td>{{ e.id }}</td>
+                    <td>{{ e.usuario }}</td>
+                    <td>{{ e.titulo }}</td>
+                    <td>{{ e.data_emprestimo }}</td>
+                    <td>{{ e.data_devolucao }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    {% else %}
+
+        <p class="empty">Nenhum empréstimo registrado.</p>
+
+    {% endif %}
+
+</body>
+</html>

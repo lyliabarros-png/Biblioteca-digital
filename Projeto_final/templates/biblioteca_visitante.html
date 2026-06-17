@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca - Visitante</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #6a0dad, #ff4da6);
+            color: white;
+        }
+
+        h1 {
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        h2 {
+            margin-left: 20px;
+        }
+
+        form {
+            display: inline-block;
+            margin: 10px 20px;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            width: 250px;
+            outline: none;
+        }
+
+        input[type="submit"] {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #ff4da6;
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background: #e60073;
+            transform: scale(1.05);
+        }
+
+        .livro {
+            background: rgba(0,0,0,0.35);
+            margin: 15px 20px;
+            padding: 15px;
+            border-radius: 15px;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+
+        .status-disponivel {
+            border: 2px solid #00ff99;
+            background: rgba(0,255,153,0.15);
+            padding: 10px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        .status-emprestado {
+            border: 2px solid #ff4d4d;
+            background: rgba(255,77,77,0.15);
+            padding: 10px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            margin: 20px;
+        }
+
+        .btn-sair {
+            margin-left: 20px;
+        }
+
+        .btn-sair input {
+            background: #333;
+        }
+
+        .btn-sair input:hover {
+            background: #000;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>📚 Biblioteca Digital</h1>
+
+    <form class="btn-sair" action="/logout">
+        <input type="submit" value="Sair">
+    </form>
+
+    <form action="/biblioteca_visitante" method="get">
+        <input
+            type="text"
+            name="pesquisa"
+            placeholder="Pesquisar por título ou autor"
+            value="{{ pesquisa }}">
+        <input type="submit" value="Pesquisar">
+    </form>
+
+    <form action="/emprestimos">
+        <input type="submit" value="📖 Meus Empréstimos">
+    </form>
+
+    <h2>Livros disponíveis</h2>
+
+    {% if categorias %}
+
+        {% for categoria, lista_livros in categorias.items() %}
+
+            <h2>✨ {{ categoria }}</h2>
+
+            {% for livro in lista_livros %}
+
+                <div class="livro">
+
+                    <h3>{{ livro.titulo }}</h3>
+
+                    <p><strong>Autor:</strong> {{ livro.autor }}</p>
+                    <p><strong>Ano:</strong> {{ livro.ano }}</p>
+                    <p><strong>Edição:</strong> {{ livro.edicao }}</p>
+                    <p><strong>Sinopse:</strong> {{ livro.sinopse }}</p>
+
+                    {% if livro.emprestado %}
+
+                        <div class="status-emprestado">
+
+                            <p><strong>🔴 Status:</strong> Emprestado</p>
+
+                            <p>
+                                📅 <strong>Disponível novamente em:</strong>
+                                {{ livro.disponivel_em }}
+                            </p>
+
+                            <p>Este livro não pode ser emprestado no momento.</p>
+
+                            <input type="submit" value="Indisponível" disabled
+                                style="background:gray; color:white; padding:5px 10px; border-radius:6px;">
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="status-disponivel">
+
+                            <p><strong>🟢 Status:</strong> Disponível</p>
+
+                            <form action="/emprestar/{{ livro.id }}" method="POST">
+                                <input type="submit" value="📚 Solicitar Empréstimo">
+                            </form>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        {% endfor %}
+
+    {% else %}
+
+        <p style="text-align:center;">Nenhum livro encontrado.</p>
+
+    {% endif %}
+
+</body>
+</html>

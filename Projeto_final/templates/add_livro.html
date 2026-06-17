@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Livro</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #6a0dad, #ff4da6);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        form {
+            background: rgba(0, 0, 0, 0.35);
+            padding: 25px;
+            border-radius: 15px;
+            width: 350px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            backdrop-filter: blur(8px);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            margin: 8px 0;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input[type="submit"] {
+            background: #ff4da6;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background: #e60073;
+            transform: scale(1.05);
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        ::placeholder {
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+    <form action="/salvar_livro" method="post">
+        <h1>📚 Cadastre seu livro</h1>
+
+        <input type="text" name="titulo" placeholder="Digite o título do livro">
+
+        <input type="text" name="autor" placeholder="Digite o nome do autor">
+
+        <input type="number" name="ano" placeholder="Ano de lançamento">
+
+        <input type="text" name="edicao" placeholder="Edição do livro">
+
+        <select name="categoria">
+
+            <option value="Romance">Romance</option>
+            <option value="Ação">Ação</option>
+            <option value="Suspense">Suspense</option>
+            <option value="Fantasia">Fantasia</option>
+            <option value="Ficção Científica">Ficção Científica</option>
+            <option value="Terror">Terror</option>
+            <option value="Drama">Drama</option>
+            <option value="Biografia">Biografia</option>
+            <option value="História">História</option>
+            <option value="Infantil">Infantil</option>
+
+        </select>
+
+        <textarea name="sinopse" placeholder="Sinopse" rows="5"></textarea>
+
+        <input type="submit" value="✨ Salvar Livro">
+    </form>
+
+</body>
+</html>

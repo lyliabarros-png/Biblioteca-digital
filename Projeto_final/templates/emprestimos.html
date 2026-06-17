@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Meus Empréstimos</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #6a0dad, #ff4da6);
+            color: white;
+        }
+
+        h1 {
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        form {
+            display: inline-block;
+            margin: 10px 20px;
+        }
+
+        input[type="submit"] {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #ff4da6;
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background: #e60073;
+            transform: scale(1.05);
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(0,0,0,0.35);
+            margin: 15px auto;
+            padding: 15px;
+            border-radius: 15px;
+            max-width: 600px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+            backdrop-filter: blur(6px);
+        }
+
+        h3 {
+            margin-top: 0;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            margin: 20px auto;
+            max-width: 600px;
+        }
+
+        .btn-danger {
+            background: #ff3b3b;
+        }
+
+        .btn-danger:hover {
+            background: #cc0000;
+        }
+
+        .top-bar {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>📖 Meus Empréstimos</h1>
+
+    <div class="top-bar">
+        <form action="/biblioteca_visitante">
+            <input type="submit" value="← Voltar">
+        </form>
+    </div>
+
+    <div class="container">
+
+        {% if livros %}
+
+            {% for livro in livros %}
+
+                <div class="card">
+
+                    <h3>{{ livro.titulo }}</h3>
+
+                    <p><strong>📅 Empréstimo:</strong> {{ livro.data_emprestimo }}</p>
+
+                    <p><strong>📅 Devolução:</strong> {{ livro.data_devolucao }}</p>
+
+                    <form action="/cancelar_emprestimo/{{ livro.id }}" method="POST">
+                        <input type="submit" value="❌ Cancelar Empréstimo" class="btn-danger">
+                    </form>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p style="text-align:center;">Você não possui empréstimos.</p>
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

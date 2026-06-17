@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Escolher Acesso</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #6a0dad, #ff4da6);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .card {
+            background: rgba(0,0,0,0.4);
+            padding: 35px;
+            border-radius: 15px;
+            width: 320px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            backdrop-filter: blur(8px);
+        }
+
+        h1 {
+            font-size: 20px;
+            margin-bottom: 25px;
+        }
+
+        form {
+            margin: 12px 0;
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #ff4da6;
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background: #e60073;
+            transform: scale(1.05);
+        }
+
+        .admin input {
+            background: #6a0dad;
+        }
+
+        .admin input:hover {
+            background: #520a8a;
+        }
+
+        .emoji {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <div class="emoji">📚</div>
+
+        <h1>Como deseja entrar?</h1>
+
+        <form action="/login" class="admin">
+            <input type="submit" value="👨‍💼 Administrador">
+        </form>
+
+        <form action="/login_visitante">
+            <input type="submit" value="👤 Visitante">
+        </form>
+
+    </div>
+
+</body>
+</html>
